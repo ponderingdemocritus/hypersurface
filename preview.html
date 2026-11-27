@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypersurface preview</title>
+<script>
+  // Local stand-in for ABX: supplies tokenData the way the generated document would.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var seed = q.get('seed');
+    if (!seed) {
+      seed = '0x';
+      for (var i = 0; i < 64; i++) seed += '0123456789abcdef'[(Math.random() * 16) | 0];
+      q.set('seed', seed);
+      history.replaceState(null, '', '?' + q.toString());
+    }
+    window.abxTokenData = {
+      chainId: 84532,
+      contractAddress: '0x0000000000000000000000000000000000000000',
+      tokenId: q.get('id') || '0',
+      seed: seed,
+    };
+    window.abx = {
+      traits: function (t) { window.__traits = t; },
+      done: function () { window.__done = true; },
+    };
+  })();
+</script>
+</head>
+<body>
+<script src="hypersurface.js"></script>
+<div id="panel" style="position:fixed;top:14px;left:14px;padding:10px 12px;border-radius:8px;background:rgba(0,0,0,.55);color:#ddd;font:11px/1.6 ui-monospace,Menlo,monospace;max-width:260px;z-index:9">
+  <div id="traits"></div>
+  <div style="margin-top:6px;opacity:.7">click / space: sound · move: depth<br>R: new seed · H: hide panel</div>
+</div>
+<script>
+  var t = window.hypersurface.traits;
+  document.getElementById('traits').innerHTML = Object.keys(t).map(function (k) {
+    return '<b>' + k + '</b> ' + t[k];
+  }).join('<br>');
+  addEventListener('keydown', function (e) {
+    if (e.key === 'r' || e.key === 'R') location.search = '';
+    if (e.key === 'h' || e.key === 'H') { var p = document.getElementById('panel'); p.style.display = p.style.display === 'none' ? '' : 'none'; }
+  });
+</script>
+</body>
+</html>
