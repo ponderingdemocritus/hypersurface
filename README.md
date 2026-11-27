@@ -53,6 +53,7 @@ Drop `--dry-run` to send. `--onchain-uri` makes the token chain-complete: `token
 
 | Network | Collection | Token 0 live view |
 |---|---|---|
+| **Base (8453)** | [`0xb239A7EA7c4f8FD9e148de5F3accec18C0b15847`](https://basescan.org/address/0xb239A7EA7c4f8FD9e148de5F3accec18C0b15847) | [abxcontent.app](https://t-lwiozvx7g6ibsq3u522yyadrdrhrqcj46vlshn2gxdwymr4jomqa.abxcontent.app/) · [token 1](https://t-abibiirlcoz3ge2vikivf24o2eymaqteu3qyfo6cwmtgn56qztxa.abxcontent.app/) |
 | Base Sepolia (84532) | [`0x9a96F831f6b8534683F5C4C4daE81e2A179F1Df9`](https://sepolia.basescan.org/address/0x9a96F831f6b8534683F5C4C4daE81e2A179F1Df9) | [abxcontent.app](https://t-h3bzuq2qzhsbpektssnfovg2lqeb3o55qd4btffrpdsmhy2kfdrq.abxcontent.app/) |
 
 ## Credits
